@@ -1,4 +1,4 @@
-# Alpona Spam · আল্পনা
+# আমার আল্পনা (Amar Alpona)
 
 A kaleidoscope drawing toy for making alpona together. **▶ Play:** https://prantoverse.github.io/amar-alpona/
 
