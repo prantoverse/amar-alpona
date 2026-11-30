@@ -1,11 +1,13 @@
 # Alpona Spam · আল্পনা
 
-A kaleidoscope drawing toy for making alpona together. **▶ Play:** https://prantoverse.github.io/amar-alpona/ · [Solo mode](https://prantoverse.github.io/amar-alpona/solo/)
+A kaleidoscope drawing toy for making alpona together. **▶ Play:** https://prantoverse.github.io/amar-alpona/
 
 Pick a shape and a color, then tap or drag. Every stamp gets mirrored around the center, so whatever you spam turns into an alpona.
 
-- **Multiplayer** (`index.html`): open a room, send the link to two friends, and draw on one canvas in real time. You see each other's live cursors and strokes, and the room's history persists.
-- **Solo** (`solo/`): the same toy offline, with no backend.
+It opens on a short how-to-play screen, then you pick a mode:
+
+- **Ekla aako (solo):** start drawing right away, no setup.
+- **Bondhuder shathe (with friends):** open a room, send the link to two friends, and draw on one canvas in real time. You see each other's live cursors and strokes, and the room's history persists.
 
 Both modes export a 1080×1920 story card you can share.
 
@@ -24,7 +26,7 @@ npx serve .
 # or: python3 -m http.server
 ```
 
-Solo mode works from any static host. Multiplayer needs a Supabase project.
+Solo mode works with no backend. Multiplayer needs a Supabase project.
 
 ## Multiplayer setup
 

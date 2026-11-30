@@ -36,6 +36,18 @@ button,input{font-family:inherit}
 .btn.ghost{background:transparent;color:var(--cream);border:1.5px solid var(--line)}
 .btn.wide{width:100%;padding:14px;margin-top:10px}
 .err{color:#FFB3A7;font-size:14px;min-height:20px;margin-top:8px}
+.steps{list-style:none;padding:0;margin:4px 0 18px;text-align:left;display:flex;flex-direction:column;gap:8px}
+.steps li{display:flex;gap:12px;align-items:flex-start;background:rgba(0,0,0,.2);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.steps li>b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#3A0A0E;display:grid;place-items:center;font-size:14px;font-weight:800;margin-top:1px}
+.steps strong{display:block;font-size:16px;line-height:1.2}
+.steps span{display:block;font-size:13.5px;color:var(--muted);line-height:1.35;margin-top:2px}
+.modes{display:flex;flex-direction:column;gap:8px}
+.modes .btn{padding:14px;font-size:17px}
+.modes small{display:block;font-size:12.5px;font-weight:600;opacity:.75;margin-top:2px}
+.linkbtn{background:none;border:0;color:var(--muted);font-size:14px;font-weight:600;cursor:pointer;margin-top:12px}
+.helpbtn{width:34px;height:34px;border-radius:50%;padding:0;font-size:18px;font-weight:800;flex:none}
+#app.solo .players,#app.solo .room{display:none}
+#app:not(.solo) #clear{display:none}
 
 /* app */
 #app{min-height:100vh;display:flex;flex-direction:column}
@@ -112,18 +124,30 @@ input[type=range]{width:100%;accent-color:#F2B632}
 <!-- LOBBY -->
 <div id="lobby">
   <div class="lcard">
-    <div class="eyebrow">Alpona Spam · Multiplayer</div>
+    <div class="eyebrow">Alpona Spam</div>
     <h1>Amader Alpona<span class="bn">আমাদের আল্পনা</span></h1>
-    <p>Ekta room khulo, du-jon bondhu-ke link pathao, tarpor tinjon mile ekshathe ekta alpona aako. Shob stroke mirror hoye ghure ashe.</p>
-    <input class="field" id="nameIn" placeholder="Tomar naam" maxlength="18" autocomplete="off">
-    <button class="btn gold wide" id="createBtn">Notun room khulo</button>
-    <div class="or">— BA —</div>
-    <div class="joinrow">
-      <input class="field" id="codeIn" placeholder="room code" maxlength="8" autocomplete="off">
-      <button class="btn primary" id="joinBtn">Join</button>
+    <p>Shape spam koro, baki kaj mirror kore debe. Dekho to koto shundor alpona aakte paro!</p>
+    <ol class="steps" id="steps">
+      <li><b>1</b><div><strong>Shape ar rong bechhe nao</strong><span>Petal, drop, dot, spiral, brush, aro onek kichu</span></div></li>
+      <li><b>2</b><div><strong>Canvas-e tap ba drag koro</strong><span>Je jaygay aako, sheta mirror hoye majhkhaner charpashe ghure ashe</span></div></li>
+      <li><b>3</b><div><strong>Majhkhan theke baire aako</strong><span>Bhitore choto shape, baire boro shape. Tahole alpona fute uthbe</span></div></li>
+      <li><b>4</b><div><strong>Story card banao</strong><span>Tomar alpona save kore share koro</span></div></li>
+    </ol>
+    <div class="modes" id="modePick">
+      <button class="btn gold" id="soloBtn">Ekla aako<small>Ekhoni shuru, kono setup lagbe na</small></button>
+      <button class="btn primary" id="friendsBtn">Bondhuder shathe aako<small>Room khulo, 2 jon bondhu-ke link pathao</small></button>
     </div>
-    <div class="err" id="lobbyErr"></div>
-    <a href="solo/" style="display:inline-block;margin-top:6px;color:#F2B632;font-size:14px;font-weight:600;text-decoration:none">Ekla aakbe? Solo mode →</a>
+    <div id="friendForm" class="hidden">
+      <input class="field" id="nameIn" placeholder="Tomar naam" maxlength="18" autocomplete="off">
+      <button class="btn gold wide" id="createBtn">Notun room khulo</button>
+      <div class="or">— BA —</div>
+      <div class="joinrow">
+        <input class="field" id="codeIn" placeholder="room code" maxlength="8" autocomplete="off">
+        <button class="btn primary" id="joinBtn">Join</button>
+      </div>
+      <div class="err" id="lobbyErr"></div>
+      <button class="linkbtn" id="backBtn">← Ekla aakbe?</button>
+    </div>
   </div>
 </div>
 
@@ -132,6 +156,7 @@ input[type=range]{width:100%;accent-color:#F2B632}
   <div class="top">
     <h1>Amader Alpona<small>আমাদের আল্পনা</small></h1>
     <div class="spacer"></div>
+    <button class="btn ghost helpbtn" id="helpBtn" title="Kivabe khelbo">?</button>
     <div class="players" id="players"></div>
     <div class="room"><span class="status" id="status" title="Connection"></span>Room <code id="roomCode">-----</code><button class="btn gold" id="copyBtn">Link copy</button></div>
   </div>
@@ -158,6 +183,7 @@ input[type=range]{width:100%;accent-color:#F2B632}
       <div class="row">
         <button class="btn ghost" id="undo">Amar undo</button>
         <button class="btn ghost" id="surprise">Surprise</button>
+        <button class="btn ghost" id="clear">Clear</button>
       </div>
       <button class="btn gold" id="save" style="padding:13px">Story card banao</button>
       <button class="btn ghost" id="leave" style="padding:9px;font-size:14px">Room theke ber hao</button>
@@ -171,6 +197,13 @@ input[type=range]{width:100%;accent-color:#F2B632}
     <p>Mobile-e long-press, desktop-e right-click kore "Save image"</p>
     <div id="outBox"></div>
     <div class="row" style="margin-top:12px"><button class="btn primary" id="closeOut">Done</button></div>
+  </div>
+</div>
+<div class="modal" id="helpModal">
+  <div class="sheet">
+    <h2>Kivabe khelbo</h2>
+    <div id="helpSteps" style="margin-top:12px"></div>
+    <div class="row"><button class="btn gold" id="closeHelp">Bujhechhi, aaki!</button></div>
   </div>
 </div>
 <div class="modal" id="fullModal">
@@ -201,7 +234,7 @@ const rid=n=>{ const a='abcdefghjkmnpqrstuvwxyz23456789'; let s=''; for(let i=0;
 
 const me={ id: ss('alpona-pid') || (()=>{ const v=rid(10); ss('alpona-pid',v); return v; })(), name:'' };
 const st={shape:'petal',color:'#FFF6E8',size:32,N:8,ops:[]};
-let room=null, ch=null, sb=null, subscribed=false, players=[], seq=0, rainbowI=0;
+let solo=false, room=null, ch=null, sb=null, subscribed=false, players=[], seq=0, rainbowI=0;
 const seen=new Set(), undone=new Set(), liveDrawn=new Set(), myStrokes=[];
 let outbox=[], persistQ=[], pendingCur=null, historyLoaded=false, liveBuffer=[];
 
@@ -286,6 +319,7 @@ function applyEv(ev,from,draw=true){
   }
 }
 function emit(ev,persist){
+  if(solo) return;
   if(ev.t==='cur'){ pendingCur=ev; return; }
   outbox.push(ev);
   if(persist) persistQ.push({room,player:me.id,ev});
@@ -417,6 +451,8 @@ async function loadHistory(){
   liveBuffer=[]; redraw();
 }
 async function enterRoom(code){
+  solo=false; $('app').classList.remove('solo'); $('leave').textContent='Room theke ber hao';
+  $('hint').querySelector('small').textContent='Bondhuder stroke-o ekhanei ashbe';
   room=code; ls('alpona-name',me.name);
   const u=new URL(location.href); u.searchParams.set('c',code); history.replaceState(null,'',u);
   $('roomCode').textContent=code; $('lobby').classList.add('hidden'); $('app').classList.remove('hidden');
@@ -461,14 +497,31 @@ async function copyLink(){
   catch(e){ window.prompt ? prompt('Ei link-ta copy koro:',link) : toast(link); }
 }
 $('copyBtn').addEventListener('click',copyLink);
-$('leave').addEventListener('click',async()=>{ await leaveRoom(); resetLocal(); const u=new URL(location.href); u.search=''; history.replaceState(null,'',u); $('app').classList.add('hidden'); $('lobby').classList.remove('hidden'); });
+$('leave').addEventListener('click',async()=>{ await leaveRoom(); resetLocal(); const u=new URL(location.href); u.search=''; history.replaceState(null,'',u); solo=false; $('app').classList.remove('solo'); $('app').classList.add('hidden'); $('lobby').classList.remove('hidden'); $('createBtn').classList.remove('hidden'); document.querySelector('.or').textContent='— BA —'; showForm(false); });
 $('fullNew').addEventListener('click',()=>{ $('fullModal').classList.remove('open'); resetLocal(); enterRoom(rid(5)); });
 
 // ================= lobby =================
 const nameIn=$('nameIn'), codeIn=$('codeIn');
 nameIn.value=ls('alpona-name')||'';
 const urlCode=(new URLSearchParams(location.search).get('c')||'').toLowerCase().replace(/[^a-z0-9]/g,'');
-if(urlCode){ codeIn.value=urlCode; $('createBtn').classList.add('hidden'); $('joinBtn').textContent='Join'; document.querySelector('.or').textContent=`Room ${urlCode}-e join koro`; }
+function showForm(on){ $('modePick').classList.toggle('hidden',on); $('friendForm').classList.toggle('hidden',!on); $('lobbyErr').textContent=''; if(on) setTimeout(()=>nameIn.focus(),50); }
+if(urlCode){ codeIn.value=urlCode; $('createBtn').classList.add('hidden'); document.querySelector('.or').textContent=`Bondhu tomake room ${urlCode}-e dekechhe`; showForm(true); }
+$('friendsBtn').addEventListener('click',()=>showForm(true));
+$('backBtn').addEventListener('click',()=>showForm(false));
+function enterSolo(){
+  resetLocal(); solo=true; room='solo'; historyLoaded=true; $('loading').classList.add('hidden');
+  me.name=nameIn.value.trim().slice(0,18);
+  $('app').classList.add('solo'); $('leave').textContent='Menu-te ferot jao';
+  $('hint').querySelector('small').textContent='Majhkhaner kachh theke shuru koro';
+  $('lobby').classList.add('hidden'); $('app').classList.remove('hidden');
+  requestAnimationFrame(resize); redraw();
+}
+$('soloBtn').addEventListener('click',enterSolo);
+$('clear').addEventListener('click',()=>{ if(!st.ops.length) return; st.ops=[]; seen.clear(); undone.clear(); myStrokes.length=0; redraw(); });
+$('helpSteps').appendChild($('steps').cloneNode(true)).removeAttribute('id');
+$('helpBtn').addEventListener('click',()=>$('helpModal').classList.add('open'));
+$('closeHelp').addEventListener('click',()=>$('helpModal').classList.remove('open'));
+$('helpModal').addEventListener('click',e=>{ if(e.target===$('helpModal')) $('helpModal').classList.remove('open'); });
 function needName(){ const n=nameIn.value.trim(); if(!n){ $('lobbyErr').textContent='Age tomar naam likho'; nameIn.focus(); return null; } $('lobbyErr').textContent=''; me.name=n.slice(0,18); return me.name; }
 $('createBtn').addEventListener('click',()=>{ if(!needName()) return; if(!window.supabase){ $('lobbyErr').textContent='Network problem, page reload koro'; return; } resetLocal(); enterRoom(rid(5)); });
 $('joinBtn').addEventListener('click',()=>{
@@ -517,10 +570,10 @@ $('save').addEventListener('click',async()=>{
   const off=document.createElement('canvas'); off.width=1000; off.height=1000; const o=off.getContext('2d');
   st.ops.forEach(op=>drawOp(o,op,1000));
   g.drawImage(off,40,360);
-  const names=players.map(p=>p.name).join('  ·  ')||me.name;
-  g.fillStyle='#FFF6E8'; g.font='700 50px "Baloo Da 2"'; g.fillText(names,540,1460);
+  const names=solo?me.name:(players.map(p=>p.name).join('  ·  ')||me.name);
+  if(names){ g.fillStyle='#FFF6E8'; g.font='700 50px "Baloo Da 2"'; g.fillText(names,540,1460); }
   g.fillStyle='#F2B632'; g.font='800 110px "Baloo Da 2"'; g.fillText(String(st.ops.length),540,1620);
-  g.fillStyle='#F6D9C8'; g.font='600 40px "Baloo Da 2"'; g.fillText(`stamps · ${players.length||1} jon mile banano`,540,1675);
+  g.fillStyle='#F6D9C8'; g.font='600 40px "Baloo Da 2"'; g.fillText(solo?'stamps-e banano':`stamps · ${players.length||1} jon mile banano`,540,1675);
   g.fillStyle='rgba(255,246,232,.65)'; g.font='500 32px "Baloo Da 2"'; g.fillText('Bondhuder niye alpona banao →',540,1840);
   const img=new Image(); img.src=c.toDataURL('image/png'); img.alt='Alpona card';
   $('outBox').innerHTML=''; $('outBox').appendChild(img); $('outModal').classList.add('open');
