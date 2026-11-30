@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -128,27 +128,27 @@ input[type=range]{width:100%;accent-color:#F2B632}
   <div class="lcard">
     <div class="eyebrow">Alpona Spam</div>
     <h1>Amader Alpona<span class="bn">আমাদের আল্পনা</span></h1>
-    <p>Shape spam koro, baki kaj mirror kore debe. Dekho to koto shundor alpona aakte paro!<em class="en" style="margin-top:4px">Spam shapes, the mirror does the rest. Let's see how pretty an alpona you can make!</em></p>
+    <p>Spam shapes and the mirror does the rest. Let's see how pretty an alpona you can make!</p>
     <ol class="steps" id="steps">
-      <li><b>1</b><div><strong>Shape ar rong bechhe nao</strong><em class="en">Pick a shape &amp; a color</em><span>Petal, drop, dot, spiral, brush and more</span></div></li>
-      <li><b>2</b><div><strong>Canvas-e tap ba drag koro</strong><em class="en">Tap or drag on the canvas</em><span>Whatever you draw gets mirrored around the center</span></div></li>
-      <li><b>3</b><div><strong>Majhkhan theke baire aako</strong><em class="en">Build from the center outward</em><span>Small shapes inside, bigger ones outside. That's how an alpona blooms</span></div></li>
-      <li><b>4</b><div><strong>Story card banao</strong><em class="en">Make a story card</em><span>Save your alpona and share it</span></div></li>
+      <li><b>1</b><div><strong>Pick a shape &amp; a color</strong><span>Petal, drop, dot, spiral, brush and more</span></div></li>
+      <li><b>2</b><div><strong>Tap or drag on the canvas</strong><span>Whatever you draw gets mirrored around the center</span></div></li>
+      <li><b>3</b><div><strong>Build from the center outward</strong><span>Small shapes inside, bigger ones outside. That's how an alpona blooms</span></div></li>
+      <li><b>4</b><div><strong>Make a story card</strong><span>Save your alpona and share it</span></div></li>
     </ol>
     <div class="modes" id="modePick">
-      <button class="btn gold" id="soloBtn">Ekla aako · Draw solo<small>Ekhoni shuru · Start now, no setup</small></button>
-      <button class="btn primary" id="friendsBtn">Bondhuder shathe aako · Draw with friends<small>Room khulo, 2 jon bondhu-ke link pathao · Open a room, invite 2 friends</small></button>
+      <button class="btn gold" id="soloBtn">Draw solo<small>Start right away, no setup</small></button>
+      <button class="btn primary" id="friendsBtn">Draw with friends<small>Open a room and invite up to 2 friends</small></button>
     </div>
     <div id="friendForm" class="hidden">
-      <input class="field" id="nameIn" placeholder="Tomar naam · Your name" maxlength="18" autocomplete="off">
-      <button class="btn gold wide" id="createBtn">Notun room khulo · New room</button>
-      <div class="or">— BA · OR —</div>
+      <input class="field" id="nameIn" placeholder="Your name" maxlength="18" autocomplete="off">
+      <button class="btn gold wide" id="createBtn">Create a room</button>
+      <div class="or">— OR —</div>
       <div class="joinrow">
         <input class="field" id="codeIn" placeholder="room code" maxlength="8" autocomplete="off">
         <button class="btn primary" id="joinBtn">Join</button>
       </div>
       <div class="err" id="lobbyErr"></div>
-      <button class="linkbtn" id="backBtn">← Ekla aakbe? · Draw solo instead</button>
+      <button class="linkbtn" id="backBtn">← Draw solo instead</button>
     </div>
   </div>
 </div>
@@ -158,9 +158,9 @@ input[type=range]{width:100%;accent-color:#F2B632}
   <div class="top">
     <h1>Amader Alpona<small>আমাদের আল্পনা</small></h1>
     <div class="spacer"></div>
-    <button class="btn ghost helpbtn" id="helpBtn" title="Kivabe khelbo · How to play">?</button>
+    <button class="btn ghost helpbtn" id="helpBtn" title="How to play">?</button>
     <div class="players" id="players"></div>
-    <div class="room"><span class="status" id="status" title="Connection"></span>Room <code id="roomCode">-----</code><button class="btn gold" id="copyBtn">Link copy</button></div>
+    <div class="room"><span class="status" id="status" title="Connection"></span>Room <code id="roomCode">-----</code><button class="btn gold" id="copyBtn">Copy link</button></div>
   </div>
   <div class="main">
     <div class="stagewrap">
@@ -168,14 +168,14 @@ input[type=range]{width:100%;accent-color:#F2B632}
         <canvas id="cv"></canvas>
         <div class="grain"></div>
         <div id="cursors"></div>
-        <div class="hint" id="hint">Tap ba drag koro · Tap or drag<small>Bondhuder stroke-o ekhanei ashbe</small></div>
+        <div class="hint" id="hint">Tap or drag<small>Your friends' strokes show up here too</small></div>
         <div class="counter"><b id="cnt">0</b> stamps</div>
-        <div class="loading" id="loading">Alpona load hochchhe…</div>
+        <div class="loading" id="loading">Loading alpona…</div>
       </div>
     </div>
     <aside class="dock">
       <div class="card"><div class="label">Shape</div><div class="shapes" id="shapes"></div></div>
-      <div class="card"><div class="label">Rong · Color</div><div class="colors" id="colors"></div></div>
+      <div class="card"><div class="label">Color</div><div class="colors" id="colors"></div></div>
       <div class="card">
         <div class="label">Size <span id="sizeV">M</span></div>
         <input type="range" id="size" min="10" max="80" value="32">
@@ -183,36 +183,36 @@ input[type=range]{width:100%;accent-color:#F2B632}
         <div class="seg" id="sym"></div>
       </div>
       <div class="row">
-        <button class="btn ghost" id="undo">Amar undo</button>
+        <button class="btn ghost" id="undo">Undo mine</button>
         <button class="btn ghost" id="surprise">Surprise</button>
         <button class="btn ghost" id="clear">Clear</button>
       </div>
-      <button class="btn gold" id="save" style="padding:13px">Story card banao</button>
-      <button class="btn ghost" id="leave" style="padding:9px;font-size:14px">Room theke ber hao</button>
+      <button class="btn gold" id="save" style="padding:13px">Make story card</button>
+      <button class="btn ghost" id="leave" style="padding:9px;font-size:14px">Leave room</button>
     </aside>
   </div>
 </div>
 
 <div class="modal" id="outModal">
   <div class="sheet">
-    <h2>Amader alpona</h2>
-    <p>Mobile-e long-press, desktop-e right-click kore "Save image"</p>
+    <h2>Your alpona</h2>
+    <p>Long-press on mobile or right-click on desktop, then "Save image"</p>
     <div id="outBox"></div>
     <div class="row" style="margin-top:12px"><button class="btn primary" id="closeOut">Done</button></div>
   </div>
 </div>
 <div class="modal" id="helpModal">
   <div class="sheet">
-    <h2>Kivabe khelbo<em class="en" style="font-size:15px">How to play</em></h2>
+    <h2>How to play</h2>
     <div id="helpSteps" style="margin-top:12px"></div>
-    <div class="row"><button class="btn gold" id="closeHelp">Bujhechhi, aaki! · Got it</button></div>
+    <div class="row"><button class="btn gold" id="closeHelp">Got it, let's draw!</button></div>
   </div>
 </div>
 <div class="modal" id="fullModal">
   <div class="sheet">
     <h2>Room full!</h2>
-    <p>Ei room-e already 3 jon aakche. Notun ekta room khule nijer bondhuder dako.<em class="en" style="margin-top:4px">This room already has 3 players. Open a new one and invite your own friends.</em></p>
-    <div class="row"><button class="btn gold" id="fullNew">Notun room · New room</button></div>
+    <p>This room already has 3 players. Open a new one and invite your own friends.</p>
+    <div class="row"><button class="btn gold" id="fullNew">New room</button></div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -346,7 +346,7 @@ setInterval(async()=>{
 function nextColor(){ if(st.color!=='rainbow') return st.color; const c=RAINBOW[rainbowI%RAINBOW.length]; rainbowI++; return c; }
 const newId=()=>me.id+'-'+(++seq).toString(36);
 function commitLocal(op,s){
-  if(st.ops.length>=MAXOPS){ toast('Canvas full! Story card banao'); return false; }
+  if(st.ops.length>=MAXOPS){ toast('Canvas is full! Make a story card'); return false; }
   const ev={t:'op',id:newId(),s,op};
   applyEv(ev,me.id,true); emit(ev,true); return true;
 }
@@ -395,7 +395,7 @@ cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
 cv.addEventListener('pointerleave',()=>{ if(!down) emit({t:'cur',x:9,y:9}); });
 
 $('undo').addEventListener('click',()=>{
-  const s=myStrokes.pop(); if(!s){ toast('Undo korar moto kichu nai'); return; }
+  const s=myStrokes.pop(); if(!s){ toast('Nothing to undo'); return; }
   const ev={t:'undo',id:newId(),s}; applyEv(ev,me.id,true); emit(ev,true);
 });
 $('surprise').addEventListener('click',()=>{
@@ -413,7 +413,7 @@ $('surprise').addEventListener('click',()=>{
 // ================= cursors & players =================
 const cursorEls={};
 function playerColor(id){ const i=players.findIndex(p=>p.id===id); return SLOT[i<0?0:i]; }
-function playerName(id){ return players.find(p=>p.id===id)?.name || 'Bondhu'; }
+function playerName(id){ return players.find(p=>p.id===id)?.name || 'Friend'; }
 function moveCursor(id,x,y){
   if(id===me.id) return;
   let el=cursorEls[id];
@@ -428,7 +428,7 @@ function renderPlayers(){
   const box=$('players'); box.innerHTML='';
   for(let i=0;i<MAXP;i++){
     const p=players[i], d=document.createElement('div');
-    if(p){ d.className='pl'; d.innerHTML=`<i style="background:${SLOT[i]}">${(p.name||'?').trim().charAt(0).toUpperCase()}</i><span></span>`; d.querySelector('span').textContent=p.name+(p.id===me.id?' (tumi)':''); }
+    if(p){ d.className='pl'; d.innerHTML=`<i style="background:${SLOT[i]}">${(p.name||'?').trim().charAt(0).toUpperCase()}</i><span></span>`; d.querySelector('span').textContent=p.name+(p.id===me.id?' (you)':''); }
     else { d.className='pl empty'; d.innerHTML='<i>+</i><span>Invite</span>'; d.style.cursor='pointer'; d.onclick=copyLink; }
     box.appendChild(d);
   }
@@ -441,7 +441,7 @@ async function loadHistory(){
   const rows=[]; let from=0;
   while(true){
     const { data, error } = await sb.from('events').select('player,ev').eq('room',room).order('id',{ascending:true}).range(from,from+999);
-    if(error){ console.warn(error.message); toast('History load hoy nai'); break; }
+    if(error){ console.warn(error.message); toast('Couldn\'t load the room history'); break; }
     rows.push(...data); if(data.length<1000) break; from+=1000;
   }
   // undo markers first so undone strokes are skipped wherever they appear
@@ -453,8 +453,8 @@ async function loadHistory(){
   liveBuffer=[]; redraw();
 }
 async function enterRoom(code){
-  solo=false; $('app').classList.remove('solo'); $('leave').textContent='Room theke ber hao'; $('undo').textContent='Amar undo';
-  $('hint').querySelector('small').textContent='Bondhuder stroke-o ekhanei ashbe';
+  solo=false; $('app').classList.remove('solo'); $('leave').textContent='Leave room'; $('undo').textContent='Undo mine';
+  $('hint').querySelector('small').textContent='Your friends\' strokes show up here too';
   room=code; ls('alpona-name',me.name);
   const u=new URL(location.href); u.searchParams.set('c',code); history.replaceState(null,'',u);
   $('roomCode').textContent=code; $('lobby').classList.add('hidden'); $('app').classList.remove('hidden');
@@ -469,13 +469,13 @@ async function enterRoom(code){
   });
   ch.on('presence',{event:'sync'},()=>{
     const state=ch.presenceState();
-    const list=Object.entries(state).map(([id,metas])=>({id,name:metas[0]?.name||'Bondhu',t:metas[0]?.t||0}));
+    const list=Object.entries(state).map(([id,metas])=>({id,name:metas[0]?.name||'Friend',t:metas[0]?.t||0}));
     list.sort((a,b)=>a.t-b.t||a.id.localeCompare(b.id));
     const mine=list.findIndex(p=>p.id===me.id);
     if(mine>=MAXP){ roomFull(); return; }
     const prev=new Set(players.map(p=>p.id));
     players=list.slice(0,MAXP); renderPlayers();
-    if(historyLoaded) players.forEach(p=>{ if(!prev.has(p.id) && p.id!==me.id) toast(`${p.name} join korlo!`); });
+    if(historyLoaded) players.forEach(p=>{ if(!prev.has(p.id) && p.id!==me.id) toast(`${p.name} joined!`); });
   });
   ch.subscribe(async status=>{
     if(status==='SUBSCRIBED'){ setStatus(true); await ch.track({name:me.name,t:joinT}); }
@@ -495,11 +495,11 @@ function resetLocal(){ st.ops=[]; seen.clear(); undone.clear(); liveDrawn.clear(
 function linkFor(code){ const u=new URL(location.href); u.search=''; u.hash=''; u.searchParams.set('c',code); return u.toString(); }
 async function copyLink(){
   const link=linkFor(room);
-  try{ await navigator.clipboard.writeText(link); toast('Link copy hoyeche, bondhuder pathao'); }
-  catch(e){ window.prompt ? prompt('Ei link-ta copy koro:',link) : toast(link); }
+  try{ await navigator.clipboard.writeText(link); toast('Link copied, send it to your friends'); }
+  catch(e){ window.prompt ? prompt('Copy this link:',link) : toast(link); }
 }
 $('copyBtn').addEventListener('click',copyLink);
-$('leave').addEventListener('click',async()=>{ await leaveRoom(); resetLocal(); const u=new URL(location.href); u.search=''; history.replaceState(null,'',u); solo=false; $('app').classList.remove('solo'); $('app').classList.add('hidden'); $('lobby').classList.remove('hidden'); $('createBtn').classList.remove('hidden'); document.querySelector('.or').textContent='— BA · OR —'; showForm(false); });
+$('leave').addEventListener('click',async()=>{ await leaveRoom(); resetLocal(); const u=new URL(location.href); u.search=''; history.replaceState(null,'',u); solo=false; $('app').classList.remove('solo'); $('app').classList.add('hidden'); $('lobby').classList.remove('hidden'); $('createBtn').classList.remove('hidden'); document.querySelector('.or').textContent='— OR —'; showForm(false); });
 $('fullNew').addEventListener('click',()=>{ $('fullModal').classList.remove('open'); resetLocal(); enterRoom(rid(5)); });
 
 // ================= lobby =================
@@ -507,14 +507,14 @@ const nameIn=$('nameIn'), codeIn=$('codeIn');
 nameIn.value=ls('alpona-name')||'';
 const urlCode=(new URLSearchParams(location.search).get('c')||'').toLowerCase().replace(/[^a-z0-9]/g,'');
 function showForm(on){ $('modePick').classList.toggle('hidden',on); $('friendForm').classList.toggle('hidden',!on); $('lobbyErr').textContent=''; if(on) setTimeout(()=>nameIn.focus(),50); }
-if(urlCode){ codeIn.value=urlCode; $('createBtn').classList.add('hidden'); document.querySelector('.or').textContent=`Bondhu tomake room ${urlCode}-e dekechhe · A friend invited you`; showForm(true); }
+if(urlCode){ codeIn.value=urlCode; $('createBtn').classList.add('hidden'); document.querySelector('.or').textContent=`A friend invited you to room ${urlCode}`; showForm(true); }
 $('friendsBtn').addEventListener('click',()=>showForm(true));
 $('backBtn').addEventListener('click',()=>showForm(false));
 function enterSolo(){
   resetLocal(); solo=true; room='solo'; historyLoaded=true; $('loading').classList.add('hidden');
   me.name=nameIn.value.trim().slice(0,18);
-  $('app').classList.add('solo'); $('leave').textContent='Menu-te ferot jao'; $('undo').textContent='Undo';
-  $('hint').querySelector('small').textContent='Majhkhaner kachh theke shuru koro';
+  $('app').classList.add('solo'); $('leave').textContent='Back to menu'; $('undo').textContent='Undo';
+  $('hint').querySelector('small').textContent='Start near the center';
   $('lobby').classList.add('hidden'); $('app').classList.remove('hidden');
   requestAnimationFrame(resize); redraw();
 }
@@ -524,13 +524,13 @@ $('helpSteps').appendChild($('steps').cloneNode(true)).removeAttribute('id');
 $('helpBtn').addEventListener('click',()=>$('helpModal').classList.add('open'));
 $('closeHelp').addEventListener('click',()=>$('helpModal').classList.remove('open'));
 $('helpModal').addEventListener('click',e=>{ if(e.target===$('helpModal')) $('helpModal').classList.remove('open'); });
-function needName(){ const n=nameIn.value.trim(); if(!n){ $('lobbyErr').textContent='Age tomar naam likho · Enter your name first'; nameIn.focus(); return null; } $('lobbyErr').textContent=''; me.name=n.slice(0,18); return me.name; }
-$('createBtn').addEventListener('click',()=>{ if(!needName()) return; if(!window.supabase){ $('lobbyErr').textContent='Network problem, page reload koro · Please reload'; return; } resetLocal(); enterRoom(rid(5)); });
+function needName(){ const n=nameIn.value.trim(); if(!n){ $('lobbyErr').textContent='Enter your name first'; nameIn.focus(); return null; } $('lobbyErr').textContent=''; me.name=n.slice(0,18); return me.name; }
+$('createBtn').addEventListener('click',()=>{ if(!needName()) return; if(!window.supabase){ $('lobbyErr').textContent='Network problem, please reload the page'; return; } resetLocal(); enterRoom(rid(5)); });
 $('joinBtn').addEventListener('click',()=>{
   if(!needName()) return;
   const c=codeIn.value.trim().toLowerCase().replace(/[^a-z0-9]/g,'');
-  if(c.length<3){ $('lobbyErr').textContent='Room code thik nai · Invalid room code'; codeIn.focus(); return; }
-  if(!window.supabase){ $('lobbyErr').textContent='Network problem, page reload koro · Please reload'; return; }
+  if(c.length<3){ $('lobbyErr').textContent='That room code doesn\'t look right'; codeIn.focus(); return; }
+  if(!window.supabase){ $('lobbyErr').textContent='Network problem, please reload the page'; return; }
   resetLocal(); enterRoom(c);
 });
 [nameIn,codeIn].forEach(el=>el.addEventListener('keydown',e=>{ if(e.key==='Enter') (urlCode||el===codeIn?$('joinBtn'):$('createBtn')).click(); }));
@@ -575,8 +575,8 @@ $('save').addEventListener('click',async()=>{
   const names=solo?me.name:(players.map(p=>p.name).join('  ·  ')||me.name);
   if(names){ g.fillStyle='#FFF6E8'; g.font='700 50px "Baloo Da 2"'; g.fillText(names,540,1460); }
   g.fillStyle='#F2B632'; g.font='800 110px "Baloo Da 2"'; g.fillText(String(st.ops.length),540,1620);
-  g.fillStyle='#F6D9C8'; g.font='600 40px "Baloo Da 2"'; g.fillText(solo?'stamps-e banano':`stamps · ${players.length||1} jon mile banano`,540,1675);
-  g.fillStyle='rgba(255,246,232,.65)'; g.font='500 32px "Baloo Da 2"'; g.fillText('Bondhuder niye alpona banao →',540,1840);
+  g.fillStyle='#F6D9C8'; g.font='600 40px "Baloo Da 2"'; g.fillText(solo?'stamps':`stamps · made by ${players.length||1}`,540,1675);
+  g.fillStyle='rgba(255,246,232,.65)'; g.font='500 32px "Baloo Da 2"'; g.fillText('Make yours with friends →',540,1840);
   const img=new Image(); img.src=c.toDataURL('image/png'); img.alt='Alpona card';
   $('outBox').innerHTML=''; $('outBox').appendChild(img); $('outModal').classList.add('open');
 });
