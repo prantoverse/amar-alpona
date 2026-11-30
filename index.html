@@ -605,7 +605,7 @@ const TOUR=[
     acts:[['Make story card','save']], last:true },
 ];
 let tourAt=0, tourBase=0;
-const tourEl=$('tour');
+var tourEl=$('tour');
 const myCount=()=>st.ops.filter(o=>o.p===me.id).length;
 function renderTour(){
   const step=TOUR[tourAt], body=$('tourBody'); body.innerHTML='';
@@ -643,7 +643,7 @@ function renderTour(){
   document.body.classList.toggle('touring', !step.wait && !step.acts);
 }
 function tourTick(){
-  if(tourEl.hidden || !TOUR[tourAt].wait) return;
+  if(!tourEl || tourEl.hidden || !TOUR[tourAt].wait) return;
   const n=Math.min(TARGET,myCount()-tourBase), bar=$('tourBar'), cnt=$('tourCnt');
   if(bar) bar.style.width=(n/TARGET*100)+'%'; if(cnt) cnt.textContent=n+' / '+TARGET;
   if(n>=TARGET){ if(cnt) cnt.textContent='Nice!'; clearTimeout(tourTick._t); tourTick._t=setTimeout(()=>{ if(TOUR[tourAt].wait){ tourAt++; renderTour(); } },700); }
