@@ -2,6 +2,8 @@
 
 A kaleidoscope drawing toy for making alpona together. **▶ Play:** https://prantoverse.github.io/amar-alpona/
 
+<p align="center"><img src="assets/how-to-play.gif" alt="How to play: pick a shape, color and symmetry, then tap or drag to grow an alpona" width="300"></p>
+
 Pick a shape and a color, then tap or drag. Every stamp gets mirrored around the center, so whatever you spam turns into an alpona.
 
 It opens on a short how-to-play screen, then you pick a mode:
