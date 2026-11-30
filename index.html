@@ -451,7 +451,7 @@ async function loadHistory(){
   liveBuffer=[]; redraw();
 }
 async function enterRoom(code){
-  solo=false; $('app').classList.remove('solo'); $('leave').textContent='Room theke ber hao';
+  solo=false; $('app').classList.remove('solo'); $('leave').textContent='Room theke ber hao'; $('undo').textContent='Amar undo';
   $('hint').querySelector('small').textContent='Bondhuder stroke-o ekhanei ashbe';
   room=code; ls('alpona-name',me.name);
   const u=new URL(location.href); u.searchParams.set('c',code); history.replaceState(null,'',u);
@@ -511,7 +511,7 @@ $('backBtn').addEventListener('click',()=>showForm(false));
 function enterSolo(){
   resetLocal(); solo=true; room='solo'; historyLoaded=true; $('loading').classList.add('hidden');
   me.name=nameIn.value.trim().slice(0,18);
-  $('app').classList.add('solo'); $('leave').textContent='Menu-te ferot jao';
+  $('app').classList.add('solo'); $('leave').textContent='Menu-te ferot jao'; $('undo').textContent='Undo';
   $('hint').querySelector('small').textContent='Majhkhaner kachh theke shuru koro';
   $('lobby').classList.add('hidden'); $('app').classList.remove('hidden');
   requestAnimationFrame(resize); redraw();
