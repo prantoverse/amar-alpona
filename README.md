@@ -1,6 +1,8 @@
 # Alpona Spam · আল্পনা
 
-A kaleidoscope drawing toy for making alpona together. Pick a shape and a color, then tap or drag. Every stamp gets mirrored around the center, so whatever you spam turns into an alpona.
+A kaleidoscope drawing toy for making alpona together. **▶ Play:** https://prantoverse.github.io/amar-alpona/ · [Solo mode](https://prantoverse.github.io/amar-alpona/solo/)
+
+Pick a shape and a color, then tap or drag. Every stamp gets mirrored around the center, so whatever you spam turns into an alpona.
 
 - **Multiplayer** (`index.html`): open a room, send the link to two friends, and draw on one canvas in real time. You see each other's live cursors and strokes, and the room's history persists.
 - **Solo** (`solo/`): the same toy offline, with no backend.
