@@ -36,19 +36,45 @@ button,input{font-family:inherit}
 .btn.ghost{background:transparent;color:var(--cream);border:1.5px solid var(--line)}
 .btn.wide{width:100%;padding:14px;margin-top:10px}
 .err{color:#FFB3A7;font-size:14px;min-height:20px;margin-top:8px}
-.steps{list-style:none;padding:0;margin:4px 0 18px;text-align:left;display:flex;flex-direction:column;gap:8px}
-.steps li{display:flex;gap:12px;align-items:flex-start;background:rgba(0,0,0,.2);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
-.steps li>b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#3A0A0E;display:grid;place-items:center;font-size:14px;font-weight:800;margin-top:1px}
-.steps strong{display:block;font-size:16px;line-height:1.2}
-.steps span{display:block;font-size:13.5px;color:var(--muted);line-height:1.35;margin-top:2px}
 .en{display:block;font-style:normal;font-size:13px;font-weight:600;color:var(--gold);opacity:.9;line-height:1.3}
-.steps .en{margin-top:1px}
 .modes{display:flex;flex-direction:column;gap:8px}
 .modes .btn{padding:14px;font-size:17px}
 .modes small{display:block;font-size:12.5px;font-weight:600;opacity:.75;margin-top:2px}
 .linkbtn{background:none;border:0;color:var(--muted);font-size:14px;font-weight:600;cursor:pointer;margin-top:12px}
 .helpbtn{width:34px;height:34px;border-radius:50%;padding:0;font-size:18px;font-weight:800;flex:none}
 #app.solo .players,#app.solo .room{display:none}
+/* lobby preview */
+.preview{width:180px;height:180px;margin:6px auto 14px;border-radius:50%;overflow:hidden;
+  background:radial-gradient(circle at 50% 46%,#CB1F29 0%,#A9141C 55%,#7A0C13 100%);box-shadow:inset 0 0 40px rgba(0,0,0,.35),0 12px 30px rgba(0,0,0,.35)}
+.preview canvas{width:100%;height:100%;display:block}
+/* tour */
+.tour{position:fixed;inset:0;z-index:15;display:flex;align-items:flex-end;justify-content:center;padding:12px 12px calc(18px + env(safe-area-inset-bottom,0px));pointer-events:none}
+.tour[hidden]{display:none}
+.tour-card{pointer-events:auto;width:min(560px,100%);max-height:min(62vh,520px);overflow-y:auto;background:rgba(74,16,21,.96);border:1px solid rgba(242,182,50,.35);border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 50px rgba(0,0,0,.5);backdrop-filter:blur(8px);animation:tourIn .4s cubic-bezier(.2,.7,.1,1) both}
+@keyframes tourIn{from{opacity:0;transform:translateY(16px)}}
+body.touring .dock{opacity:.25;pointer-events:none;transition:opacity .3s}
+.tour-top{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.tour-top button{background:none;border:0;color:var(--muted);font-weight:700;font-size:13px;cursor:pointer;padding:4px}
+.tour-title{margin:0;font-size:22px;font-weight:800;line-height:1.15}
+.tour-text{margin:0;color:var(--muted);font-size:15px;line-height:1.45}
+.tour-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:8px}
+.tour-opt{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px;border-radius:12px;border:1.5px solid var(--line);background:rgba(0,0,0,.22);color:var(--cream);cursor:pointer;font-weight:700;font-size:13px;text-transform:capitalize}
+.tour-opt canvas{width:34px;height:34px}
+.tour-opt i{width:30px;height:30px;border-radius:50%;display:block;border:2px solid rgba(255,255,255,.25)}
+.tour-opt small{font-size:11.5px;font-weight:500;color:var(--muted);text-transform:none;line-height:1.2;text-align:center}
+.tour-opt:hover{border-color:rgba(242,182,50,.6)}
+.tour-opt.on{border-color:var(--gold);background:rgba(242,182,50,.16)}
+.tour-wait{display:flex;align-items:center;gap:10px;font-weight:700}
+.tour-bar{flex:1;height:8px;border-radius:4px;background:rgba(0,0,0,.3);overflow:hidden}
+.tour-bar b{display:block;height:100%;width:0;background:var(--gold);border-radius:4px;transition:width .2s}
+.tour-acts{display:flex;gap:8px;flex-wrap:wrap}
+.tour-acts .btn{flex:1;min-width:140px}
+.tour-nav{display:flex;align-items:center;gap:8px}
+.tour-dots{display:flex;gap:6px;margin-right:auto}
+.tour-dot{width:8px;height:8px;padding:0;border-radius:50%;border:0;background:rgba(255,246,232,.25);cursor:pointer;transition:width .2s}
+.tour-dot.on{background:var(--gold);width:22px;border-radius:4px}
+.tour-nav .btn{padding:9px 16px;font-size:15px}
+@media (max-width:900px){.tour-card{max-height:52vh}}
 #app:not(.solo) #clear{display:none}
 
 /* app */
@@ -129,12 +155,7 @@ input[type=range]{width:100%;accent-color:#F2B632}
     <div class="eyebrow">Alpona Spam</div>
     <h1>আমার আল্পনা</h1>
     <p>Spam shapes and the mirror does the rest. Let's see how pretty an alpona you can make!</p>
-    <ol class="steps" id="steps">
-      <li><b>1</b><div><strong>Pick a shape &amp; a color</strong><span>Petal, drop, dot, spiral, brush and more</span></div></li>
-      <li><b>2</b><div><strong>Tap or drag on the canvas</strong><span>Whatever you draw gets mirrored around the center</span></div></li>
-      <li><b>3</b><div><strong>Build from the center outward</strong><span>Small shapes inside, bigger ones outside. That's how an alpona blooms</span></div></li>
-      <li><b>4</b><div><strong>Make a story card</strong><span>Save your alpona and share it</span></div></li>
-    </ol>
+    <div class="preview"><canvas id="pv" width="360" height="360"></canvas></div>
     <div class="modes" id="modePick">
       <button class="btn gold" id="soloBtn">Draw solo<small>Start right away, no setup</small></button>
       <button class="btn primary" id="friendsBtn">Draw with friends<small>Open a room and invite up to 2 friends</small></button>
@@ -201,11 +222,15 @@ input[type=range]{width:100%;accent-color:#F2B632}
     <div class="row" style="margin-top:12px"><button class="btn primary" id="closeOut">Done</button></div>
   </div>
 </div>
-<div class="modal" id="helpModal">
-  <div class="sheet">
-    <h2>How to play</h2>
-    <div id="helpSteps" style="margin-top:12px"></div>
-    <div class="row"><button class="btn gold" id="closeHelp">Got it, let's draw!</button></div>
+<div class="tour" id="tour" role="dialog" aria-labelledby="tourTitle" hidden>
+  <div class="tour-card">
+    <div class="tour-top"><span id="tourStep">1 / 6</span><button id="tourSkip">Skip tour</button></div>
+    <div id="tourBody" style="display:flex;flex-direction:column;gap:12px"></div>
+    <div class="tour-nav">
+      <div class="tour-dots" id="tourDots"></div>
+      <button class="btn ghost" id="tourBack">Back</button>
+      <button class="btn gold" id="tourNext">Next</button>
+    </div>
   </div>
 </div>
 <div class="modal" id="fullModal">
@@ -298,7 +323,7 @@ function redraw(){
   drawGuides(); st.ops.forEach(op=>drawOp(ctx,op,S)); updateUI();
 }
 function drawOne(op){ if(st.ops.length===1) return redraw(); ctx.setTransform(dpr,0,0,dpr,0,0); drawOp(ctx,op,S); updateUI(); }
-function updateUI(){ $('cnt').textContent=st.ops.length; $('hint').style.opacity=st.ops.length?0:1; }
+function updateUI(){ $('cnt').textContent=st.ops.length; $('hint').style.opacity=st.ops.length?0:1; if(typeof tourTick==='function') tourTick(); }
 
 // ================= events (shared model) =================
 // persisted: {t:'op',id,s,op} {t:'undo',id,s}   ephemeral: {t:'seg',s,pts,color,size,N} {t:'cur',x,y}
@@ -458,7 +483,7 @@ async function enterRoom(code){
   room=code; ls('alpona-name',me.name);
   const u=new URL(location.href); u.searchParams.set('c',code); history.replaceState(null,'',u);
   $('roomCode').textContent=code; $('lobby').classList.add('hidden'); $('app').classList.remove('hidden');
-  requestAnimationFrame(resize);
+  requestAnimationFrame(resize); maybeTour();
   if(!sb) sb=window.supabase.createClient(SB_URL,SB_KEY,{realtime:{params:{eventsPerSecond:20}}});
   const joinT=Date.now();
   ch=sb.channel('alpona:'+code,{config:{broadcast:{self:false},presence:{key:me.id}}});
@@ -499,7 +524,7 @@ async function copyLink(){
   catch(e){ window.prompt ? prompt('Copy this link:',link) : toast(link); }
 }
 $('copyBtn').addEventListener('click',copyLink);
-$('leave').addEventListener('click',async()=>{ await leaveRoom(); resetLocal(); const u=new URL(location.href); u.search=''; history.replaceState(null,'',u); solo=false; $('app').classList.remove('solo'); $('app').classList.add('hidden'); $('lobby').classList.remove('hidden'); $('createBtn').classList.remove('hidden'); document.querySelector('.or').textContent='— OR —'; showForm(false); });
+$('leave').addEventListener('click',async()=>{ if(!tourEl.hidden) closeTour(); await leaveRoom(); resetLocal(); const u=new URL(location.href); u.search=''; history.replaceState(null,'',u); solo=false; $('app').classList.remove('solo'); $('app').classList.add('hidden'); $('lobby').classList.remove('hidden'); $('createBtn').classList.remove('hidden'); document.querySelector('.or').textContent='— OR —'; showForm(false); });
 $('fullNew').addEventListener('click',()=>{ $('fullModal').classList.remove('open'); resetLocal(); enterRoom(rid(5)); });
 
 // ================= lobby =================
@@ -516,14 +541,10 @@ function enterSolo(){
   $('app').classList.add('solo'); $('leave').textContent='Back to menu'; $('undo').textContent='Undo';
   $('hint').querySelector('small').textContent='Start near the center';
   $('lobby').classList.add('hidden'); $('app').classList.remove('hidden');
-  requestAnimationFrame(resize); redraw();
+  requestAnimationFrame(resize); redraw(); maybeTour();
 }
 $('soloBtn').addEventListener('click',enterSolo);
 $('clear').addEventListener('click',()=>{ if(!st.ops.length) return; st.ops=[]; seen.clear(); undone.clear(); myStrokes.length=0; redraw(); });
-$('helpSteps').appendChild($('steps').cloneNode(true)).removeAttribute('id');
-$('helpBtn').addEventListener('click',()=>$('helpModal').classList.add('open'));
-$('closeHelp').addEventListener('click',()=>$('helpModal').classList.remove('open'));
-$('helpModal').addEventListener('click',e=>{ if(e.target===$('helpModal')) $('helpModal').classList.remove('open'); });
 function needName(){ const n=nameIn.value.trim(); if(!n){ $('lobbyErr').textContent='Enter your name first'; nameIn.focus(); return null; } $('lobbyErr').textContent=''; me.name=n.slice(0,18); return me.name; }
 $('createBtn').addEventListener('click',()=>{ if(!needName()) return; if(!window.supabase){ $('lobbyErr').textContent='Network problem, please reload the page'; return; } resetLocal(); enterRoom(rid(5)); });
 $('joinBtn').addEventListener('click',()=>{
@@ -536,30 +557,119 @@ $('joinBtn').addEventListener('click',()=>{
 [nameIn,codeIn].forEach(el=>el.addEventListener('keydown',e=>{ if(e.key==='Enter') (urlCode||el===codeIn?$('joinBtn'):$('createBtn')).click(); }));
 
 // ================= tools UI =================
-const shapesEl=$('shapes');
-SHAPE_KEYS.forEach(k=>{
-  const b=document.createElement('button'); b.title=k; b.setAttribute('aria-label',k);
-  const c=document.createElement('canvas'); c.width=80; c.height=80; b.appendChild(c);
+function shapeIcon(k,px){
+  const c=document.createElement('canvas'); c.width=80; c.height=80;
   const g=c.getContext('2d'); g.translate(40,40); g.fillStyle='#FFF6E8'; g.strokeStyle='#FFF6E8'; g.lineCap='round';
   if(k==='brush'){ g.lineWidth=5; g.beginPath(); g.moveTo(-24,14); g.bezierCurveTo(-10,-24,6,24,24,-14); g.stroke(); }
   else { g.rotate(k==='dot'||k==='ring'||k==='spiral'?0:-Math.PI/2); SHAPES[k](g,60); }
-  b.addEventListener('click',()=>{ st.shape=k; [...shapesEl.children].forEach(x=>x.classList.toggle('on',x===b)); });
-  if(k===st.shape) b.classList.add('on'); shapesEl.appendChild(b);
+  return c;
+}
+const shapesEl=$('shapes'), colorsEl=$('colors'), symEl=$('sym');
+const sizeName=v=>v<24?'S':v<44?'M':v<62?'L':'XL';
+function setShape(k){ st.shape=k; [...shapesEl.children].forEach(x=>x.classList.toggle('on',x.dataset.k===k)); }
+function setColor(c){ st.color=c; [...colorsEl.children].forEach(x=>x.classList.toggle('on',x.dataset.k===c)); }
+function setSym(n){ st.N=n; [...symEl.children].forEach(x=>x.classList.toggle('on',+x.dataset.k===n)); if(!st.ops.length) redraw(); }
+function setSize(v){ st.size=v; $('size').value=v; $('sizeV').textContent=sizeName(v); }
+SHAPE_KEYS.forEach(k=>{
+  const b=document.createElement('button'); b.title=k; b.setAttribute('aria-label',k); b.dataset.k=k;
+  b.appendChild(shapeIcon(k)); b.addEventListener('click',()=>setShape(k)); shapesEl.appendChild(b);
 });
-const colorsEl=$('colors');
 COLORS.forEach(col=>{
-  const b=document.createElement('button');
+  const b=document.createElement('button'); b.dataset.k=col;
   if(col==='rainbow'){ b.className='rainbow'; b.title='Rainbow'; } else b.style.background=col;
-  b.addEventListener('click',()=>{ st.color=col; [...colorsEl.children].forEach(x=>x.classList.toggle('on',x===b)); });
-  if(col===st.color) b.classList.add('on'); colorsEl.appendChild(b);
+  b.addEventListener('click',()=>setColor(col)); colorsEl.appendChild(b);
 });
-const symEl=$('sym');
 SYMS.forEach(n=>{
-  const b=document.createElement('button'); b.textContent=n;
-  b.addEventListener('click',()=>{ st.N=n; [...symEl.children].forEach(x=>x.classList.toggle('on',x===b)); if(!st.ops.length) redraw(); });
-  if(n===st.N) b.classList.add('on'); symEl.appendChild(b);
+  const b=document.createElement('button'); b.textContent=n; b.dataset.k=n;
+  b.addEventListener('click',()=>setSym(n)); symEl.appendChild(b);
 });
-$('size').addEventListener('input',e=>{ st.size=+e.target.value; $('sizeV').textContent=st.size<24?'S':st.size<44?'M':st.size<62?'L':'XL'; });
+$('size').addEventListener('input',e=>setSize(+e.target.value));
+setShape(st.shape); setColor(st.color); setSym(st.N); setSize(st.size);
+
+// ================= guided tour =================
+const COLOR_NAMES={'#FFF6E8':'Chalk','#F2B632':'Turmeric','#2F8F5B':'Leaf','#2E4FA8':'Indigo','#F28AB2':'Pink','#1E0507':'Soot','rainbow':'Rainbow'};
+const SYM_HINTS={6:'Simple, bold',8:'Classic alpona',12:'Lacy',16:'Super dense'};
+const TARGET=8;
+const TOUR=[
+  { title:'Pick a shape', body:'This is your stamp. Brush draws freehand lines instead.',
+    opts:()=>SHAPE_KEYS.map(k=>({label:k, icon:shapeIcon(k), on:st.shape===k, pick:()=>setShape(k)})) },
+  { title:'Pick a color', body:'Rainbow cycles through every color as you draw.',
+    opts:()=>COLORS.map(c=>({label:COLOR_NAMES[c], swatch:c, on:st.color===c, pick:()=>setColor(c)})) },
+  { title:'Choose the symmetry', body:'How many times each stamp is mirrored around the center. Watch the guide lines change.',
+    opts:()=>SYMS.map(n=>({label:n+'-fold', hint:SYM_HINTS[n], on:st.N===n, pick:()=>setSym(n)})) },
+  { title:'Now tap or drag', body:'Tap anywhere on the canvas, or drag to spam stamps. Try starting near the center.', wait:true },
+  { title:'Grow it outward', body:'Small shapes near the middle, bigger ones as you move out. That’s how an alpona blooms. Pick a size and keep going.',
+    opts:()=>[16,32,50,70].map(v=>({label:sizeName(v), hint:{16:'Small',32:'Medium',50:'Large',70:'Huge'}[v], on:sizeName(st.size)===sizeName(v), pick:()=>setSize(v)})),
+    acts:[['Surprise me','surprise']] },
+  { title:'Save and share', body:'Undo fixes mistakes. When you love it, make a story card and share it. Tap ? any time to see this again.',
+    acts:[['Make story card','save']], last:true },
+];
+let tourAt=0, tourBase=0;
+const tourEl=$('tour');
+const myCount=()=>st.ops.filter(o=>o.p===me.id).length;
+function renderTour(){
+  const step=TOUR[tourAt], body=$('tourBody'); body.innerHTML='';
+  $('tourStep').textContent=`${tourAt+1} / ${TOUR.length}`;
+  const h=document.createElement('h2'); h.className='tour-title'; h.id='tourTitle'; h.textContent=step.title;
+  const t=document.createElement('p'); t.className='tour-text'; t.textContent=step.body; body.append(h,t);
+  if(step.opts){
+    const grid=document.createElement('div'); grid.className='tour-opts';
+    step.opts().forEach(o=>{
+      const b=document.createElement('button'); b.className='tour-opt'+(o.on?' on':''); b.setAttribute('aria-pressed',o.on);
+      if(o.icon) b.appendChild(o.icon);
+      if(o.swatch){ const i=document.createElement('i'); i.style.background=o.swatch==='rainbow'?'conic-gradient(#FFF6E8,#F2B632,#2F8F5B,#2E4FA8,#F28AB2,#FFF6E8)':o.swatch; b.appendChild(i); }
+      b.append(o.label);
+      if(o.hint){ const sm=document.createElement('small'); sm.textContent=o.hint; b.appendChild(sm); }
+      b.addEventListener('click',()=>{ o.pick(); renderTour(); });
+      grid.appendChild(b);
+    });
+    body.appendChild(grid);
+  }
+  if(step.wait){
+    tourBase=myCount();
+    const w=document.createElement('div'); w.className='tour-wait';
+    w.innerHTML='<div class="tour-bar"><b id="tourBar"></b></div><span id="tourCnt">0 / '+TARGET+'</span>';
+    body.appendChild(w);
+  }
+  if(step.acts){
+    const a=document.createElement('div'); a.className='tour-acts';
+    step.acts.forEach(([label,id])=>{ const b=document.createElement('button'); b.className='btn ghost'; b.textContent=label; b.addEventListener('click',()=>{ if(id==='save') closeTour(); $(id).click(); }); a.appendChild(b); });
+    body.appendChild(a);
+  }
+  const dots=$('tourDots'); dots.innerHTML='';
+  TOUR.forEach((_,i)=>{ const d=document.createElement('button'); d.className='tour-dot'+(i===tourAt?' on':''); d.setAttribute('aria-label','Step '+(i+1)); d.addEventListener('click',()=>{ tourAt=i; renderTour(); }); dots.appendChild(d); });
+  $('tourBack').disabled=tourAt===0;
+  $('tourNext').textContent=step.last?'Start drawing':step.wait?'Skip this step':'Next';
+  document.body.classList.toggle('touring', !step.wait && !step.acts);
+}
+function tourTick(){
+  if(tourEl.hidden || !TOUR[tourAt].wait) return;
+  const n=Math.min(TARGET,myCount()-tourBase), bar=$('tourBar'), cnt=$('tourCnt');
+  if(bar) bar.style.width=(n/TARGET*100)+'%'; if(cnt) cnt.textContent=n+' / '+TARGET;
+  if(n>=TARGET){ if(cnt) cnt.textContent='Nice!'; clearTimeout(tourTick._t); tourTick._t=setTimeout(()=>{ if(TOUR[tourAt].wait){ tourAt++; renderTour(); } },700); }
+}
+function openTour(i=0){ tourAt=i; tourEl.hidden=false; renderTour(); $('tourNext').focus(); }
+function closeTour(){ tourEl.hidden=true; document.body.classList.remove('touring'); ls('alpona.toured','1'); }
+function maybeTour(){ if(!ls('alpona.toured')) setTimeout(()=>openTour(0),350); }
+$('tourNext').addEventListener('click',()=>{ if(TOUR[tourAt].last) return closeTour(); tourAt++; renderTour(); });
+$('tourBack').addEventListener('click',()=>{ if(tourAt>0){ tourAt--; renderTour(); } });
+$('tourSkip').addEventListener('click',closeTour);
+document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !tourEl.hidden) closeTour(); });
+$('helpBtn').addEventListener('click',()=>openTour(0));
+
+// ================= lobby preview: an alpona drawing itself =================
+(function preview(){
+  const c=$('pv'), g=c.getContext('2d'), keys=SHAPE_KEYS.filter(k=>k!=='brush'), pal=RAINBOW.concat(['#FFF6E8','#FFF6E8']);
+  let ops=[], r=0.04, N=8, wait=0;
+  setInterval(()=>{
+    if($('lobby').classList.contains('hidden')) return;
+    if(wait>0){ wait--; if(!wait){ ops=[]; r=0.04; N=SYMS[Math.floor(Math.random()*SYMS.length)]; g.clearRect(0,0,360,360); } return; }
+    if(r>0.46){ wait=14; return; }
+    const shape=keys[Math.floor(Math.random()*keys.length)], size=14+Math.random()*30, col=pal[Math.floor(Math.random()*pal.length)], a=Math.random()*Math.PI/N;
+    const op={shape,x:Math.cos(a)*r,y:Math.sin(a)*r,color:col,size,N}; ops.push(op); drawOp(g,op,360);
+    r+=size/600*0.9+0.008;
+  },160);
+})();
 
 // ================= story card =================
 $('save').addEventListener('click',async()=>{
