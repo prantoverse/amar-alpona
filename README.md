@@ -11,7 +11,7 @@ It opens on a short how-to-play screen, then you pick a mode:
 - **Ekla aako (solo):** start drawing right away, no setup.
 - **Bondhuder shathe (with friends):** open a room, send the link to two friends, and draw on one canvas in real time. You see each other's live cursors and strokes, and the room's history persists.
 
-Both modes export a 1080×1920 story card you can share.
+Both modes export a 1080×1920 story card with a one-tap Share button, and a link that opens your actual alpona so friends can see it and make their own.
 
 ## Features
 

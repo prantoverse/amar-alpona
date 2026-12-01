@@ -43,6 +43,10 @@ button,input{font-family:inherit}
 .linkbtn{background:none;border:0;color:var(--muted);font-size:14px;font-weight:600;cursor:pointer;margin-top:12px}
 .helpbtn{width:34px;height:34px;border-radius:50%;padding:0;font-size:18px;font-weight:800;flex:none}
 #app.solo .players,#app.solo .room{display:none}
+#viewCta{display:none;flex-direction:column;gap:10px;text-align:center}
+#app.viewing #viewCta{display:flex}
+#app.viewing .dock>:not(#viewCta),#app.viewing #helpBtn{display:none}
+.tiny{font-size:13px!important;color:rgba(255,246,232,.55)!important;margin:8px 0 0!important}
 /* lobby preview */
 .preview{width:180px;height:180px;margin:6px auto 14px;border-radius:50%;overflow:hidden;
   background:radial-gradient(circle at 50% 46%,#CB1F29 0%,#A9141C 55%,#7A0C13 100%);box-shadow:inset 0 0 40px rgba(0,0,0,.35),0 12px 30px rgba(0,0,0,.35)}
@@ -138,7 +142,7 @@ input[type=range]{width:100%;accent-color:#F2B632}
 .sheet{background:var(--maroon2);border:1px solid var(--line);border-radius:22px;padding:20px;width:min(420px,100%);max-height:100%;overflow:auto;text-align:center}
 .sheet h2{margin:0;font-size:24px;font-weight:800}
 .sheet p{margin:4px 0 12px;color:var(--muted);font-size:15px}
-#outBox img{width:100%;max-width:320px;border-radius:14px;display:block;margin:0 auto;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#outBox img{width:auto;max-width:100%;max-height:44vh;border-radius:14px;display:block;margin:0 auto;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 
 @media (max-width:900px){
   .main{grid-template-columns:1fr;padding:12px}
@@ -195,6 +199,12 @@ input[type=range]{width:100%;accent-color:#F2B632}
       </div>
     </div>
     <aside class="dock">
+      <div class="card" id="viewCta">
+        <div style="font-size:21px;font-weight:800;line-height:1.2">Someone made this alpona 🌸</div>
+        <div style="color:var(--muted);font-size:15px;line-height:1.4">Spam shapes and the mirror does the rest. Make your own in a minute.</div>
+        <button class="btn gold" id="viewSolo" style="padding:13px">Make my own</button>
+        <button class="btn primary" id="viewFriends">Draw with friends</button>
+      </div>
       <div class="card"><div class="label">Shape</div><div class="shapes" id="shapes"></div></div>
       <div class="card"><div class="label">Color</div><div class="colors" id="colors"></div></div>
       <div class="card">
@@ -217,8 +227,10 @@ input[type=range]{width:100%;accent-color:#F2B632}
 <div class="modal" id="outModal">
   <div class="sheet">
     <h2>Your alpona</h2>
-    <p>Long-press on mobile or right-click on desktop, then "Save image"</p>
-    <div id="outBox"></div>
+    <div id="outBox" style="margin-top:10px"></div>
+    <div class="row" style="margin-top:14px"><button class="btn gold" id="shareBtn">Share</button><button class="btn ghost" id="dlBtn">Download</button></div>
+    <button class="btn ghost" id="linkBtn" style="width:100%;margin-top:8px;padding:11px">Copy link to this alpona</button>
+    <p class="tiny">The link opens your alpona and lets friends make their own.</p>
     <div class="row" style="margin-top:12px"><button class="btn primary" id="closeOut">Done</button></div>
   </div>
 </div>
@@ -516,7 +528,7 @@ async function leaveRoom(){
 async function roomFull(){
   await leaveRoom(); $('fullModal').classList.add('open');
 }
-function resetLocal(){ st.ops=[]; seen.clear(); undone.clear(); liveDrawn.clear(); myStrokes.length=0; outbox=[]; liveBuffer=[]; historyLoaded=false; players=[]; $('loading').classList.remove('hidden'); Object.values(cursorEls).forEach(e=>e.remove()); for(const k in cursorEls) delete cursorEls[k]; redraw(); }
+function resetLocal(){ shareId=null; st.ops=[]; seen.clear(); undone.clear(); liveDrawn.clear(); myStrokes.length=0; outbox=[]; liveBuffer=[]; historyLoaded=false; players=[]; $('loading').classList.remove('hidden'); Object.values(cursorEls).forEach(e=>e.remove()); for(const k in cursorEls) delete cursorEls[k]; redraw(); }
 function linkFor(code){ const u=new URL(location.href); u.search=''; u.hash=''; u.searchParams.set('c',code); return u.toString(); }
 async function copyLink(){
   const link=linkFor(room);
@@ -544,7 +556,7 @@ function enterSolo(){
   requestAnimationFrame(resize); redraw(); maybeTour();
 }
 $('soloBtn').addEventListener('click',enterSolo);
-$('clear').addEventListener('click',()=>{ if(!st.ops.length) return; st.ops=[]; seen.clear(); undone.clear(); myStrokes.length=0; redraw(); });
+$('clear').addEventListener('click',()=>{ if(!st.ops.length) return; shareId=null; st.ops=[]; seen.clear(); undone.clear(); myStrokes.length=0; redraw(); });
 function needName(){ const n=nameIn.value.trim(); if(!n){ $('lobbyErr').textContent='Enter your name first'; nameIn.focus(); return null; } $('lobbyErr').textContent=''; me.name=n.slice(0,18); return me.name; }
 $('createBtn').addEventListener('click',()=>{ if(!needName()) return; if(!window.supabase){ $('lobbyErr').textContent='Network problem, please reload the page'; return; } resetLocal(); enterRoom(rid(5)); });
 $('joinBtn').addEventListener('click',()=>{
@@ -672,7 +684,9 @@ $('helpBtn').addEventListener('click',()=>openTour(0));
 })();
 
 // ================= story card =================
-$('save').addEventListener('click',async()=>{
+const SITE_URL=location.origin+location.pathname.replace(/index\.html$/,'');
+const SITE_TEXT=(location.host+location.pathname).replace(/\/(index\.html)?$/,'');
+async function makeCard(){
   try{ await document.fonts.load('800 80px "Baloo Da 2"','আল্পনা'); }catch(e){}
   const W=1080,H=1920,c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d');
   const bg=g.createRadialGradient(540,860,80,540,860,1150); bg.addColorStop(0,'#CB1F29'); bg.addColorStop(.6,'#A9141C'); bg.addColorStop(1,'#5E0910');
@@ -683,15 +697,83 @@ $('save').addEventListener('click',async()=>{
   st.ops.forEach(op=>drawOp(o,op,1000));
   g.drawImage(off,40,360);
   const names=solo?me.name:(players.map(p=>p.name).join('  ·  ')||me.name);
-  if(names){ g.fillStyle='#FFF6E8'; g.font='700 50px "Baloo Da 2"'; g.fillText(names,540,1460); }
-  g.fillStyle='#F2B632'; g.font='800 110px "Baloo Da 2"'; g.fillText(String(st.ops.length),540,1620);
-  g.fillStyle='#F6D9C8'; g.font='600 40px "Baloo Da 2"'; g.fillText(solo?'stamps':`stamps · made by ${players.length||1}`,540,1675);
-  g.fillStyle='rgba(255,246,232,.65)'; g.font='500 32px "Baloo Da 2"'; g.fillText('Make yours with friends →',540,1840);
-  const img=new Image(); img.src=c.toDataURL('image/png'); img.alt='Alpona card';
+  if(names){ g.fillStyle='#FFF6E8'; g.font='700 50px "Baloo Da 2"'; g.fillText(names,540,1440); }
+  g.fillStyle='#F2B632'; g.font='800 110px "Baloo Da 2"'; g.fillText(String(st.ops.length),540,1590);
+  g.fillStyle='#F6D9C8'; g.font='600 40px "Baloo Da 2"'; g.fillText(solo?'stamps':`stamps · made by ${players.length||1}`,540,1645);
+  // link pill
+  g.font='800 40px "Baloo Da 2"'; const tw=g.measureText(SITE_TEXT).width+80;
+  g.fillStyle='rgba(255,246,232,.7)'; g.font='600 32px "Baloo Da 2"'; g.fillText('Make your own alpona',540,1758);
+  g.fillStyle='#F2B632'; g.beginPath(); g.roundRect(540-tw/2,1786,tw,76,38); g.fill();
+  g.fillStyle='#3A0A0E'; g.font='800 40px "Baloo Da 2"'; g.fillText(SITE_TEXT,540,1838);
+  return c;
+}
+function cleanOps(){ return st.ops.map(o=>{ const r={shape:o.shape,color:o.color,size:Math.round(o.size*10)/10,N:o.N}; if(o.shape==='brush') r.pts=o.pts; else { r.x=o.x; r.y=o.y; } return r; }); }
+let shareId=null, shareFor=-1, card={blob:null,url:null};
+async function getShareLink(){
+  if(shareId && shareFor===st.ops.length) return SITE_URL+'?a='+shareId;
+  try{
+    if(!window.supabase) throw new Error('offline');
+    if(!sb) sb=window.supabase.createClient(SB_URL,SB_KEY);
+    const id=rid(8), n=st.ops.length;
+    const { error } = await sb.from('alponas').insert({id,ops:cleanOps(),stamps:n});
+    if(error) throw error;
+    shareId=id; shareFor=n; return SITE_URL+'?a='+id;
+  }catch(e){ console.warn('share link failed',e); return SITE_URL; }
+}
+async function copyText(t){ try{ await navigator.clipboard.writeText(t); return true; }catch(e){ prompt('Copy this link:',t); return false; } }
+function download(blob){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='amar-alpona.png'; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1000); }
+$('save').addEventListener('click',async()=>{
+  card={blob:null,url:null};
+  const c=await makeCard();
+  const img=new Image(); img.src=c.toDataURL('image/png'); img.alt='Alpona story card';
   $('outBox').innerHTML=''; $('outBox').appendChild(img); $('outModal').classList.add('open');
+  // prepare in the background so Share opens instantly on tap
+  c.toBlob(b=>{ card.blob=b; },'image/png');
+  if(st.ops.length) getShareLink().then(u=>{ card.url=u; });
+});
+$('shareBtn').addEventListener('click',async()=>{
+  const btn=$('shareBtn');
+  if(!card.blob || !card.url){ btn.disabled=true; btn.textContent='Preparing…'; for(let i=0;i<50 && (!card.blob||!card.url);i++) await new Promise(r=>setTimeout(r,100)); btn.disabled=false; btn.textContent='Share'; }
+  const url=card.url||SITE_URL, blob=card.blob; if(!blob) return;
+  const file=new File([blob],'amar-alpona.png',{type:'image/png'});
+  const text='I made this alpona 🌸 Make yours: '+url;
+  try{
+    if(navigator.canShare && navigator.canShare({files:[file]})) await navigator.share({files:[file],text,title:'আমার আল্পনা'});
+    else if(navigator.share) await navigator.share({text,url,title:'আমার আল্পনা'});
+    else { download(blob); await copyText(url); toast('Image saved, link copied'); }
+  }catch(e){ if(e && e.name!=='AbortError'){ download(blob); toast('Image saved'); } }
+});
+$('dlBtn').addEventListener('click',()=>{ if(card.blob){ download(card.blob); toast('Image saved'); } });
+$('linkBtn').addEventListener('click',async()=>{
+  const btn=$('linkBtn'); btn.disabled=true; btn.textContent='Making link…';
+  const url=card.url||await getShareLink(); card.url=url;
+  btn.disabled=false; btn.textContent='Copy link to this alpona';
+  if(await copyText(url)) toast('Link copied');
 });
 $('closeOut').addEventListener('click',()=>$('outModal').classList.remove('open'));
 $('outModal').addEventListener('click',e=>{ if(e.target===$('outModal')) $('outModal').classList.remove('open'); });
+
+// ================= view a shared alpona (?a=id) =================
+function exitView(){ $('app').classList.remove('viewing'); $('hint').style.display=''; const u=new URL(location.href); u.searchParams.delete('a'); history.replaceState(null,'',u); }
+async function openView(id){
+  resetLocal(); historyLoaded=true;
+  $('lobby').classList.add('hidden'); $('app').classList.remove('hidden'); $('app').classList.add('viewing','solo');
+  $('hint').style.display='none'; $('loading').textContent='Loading alpona…'; $('loading').classList.remove('hidden');
+  requestAnimationFrame(resize);
+  try{
+    if(!window.supabase) throw new Error('offline');
+    if(!sb) sb=window.supabase.createClient(SB_URL,SB_KEY);
+    const { data, error } = await sb.from('alponas').select('ops').eq('id',id).maybeSingle();
+    if(error || !data) throw error||new Error('not found');
+    $('loading').classList.add('hidden');
+    const ops=data.ops; let i=0; const step=Math.max(1,Math.ceil(ops.length/80));
+    const t=setInterval(()=>{ for(let k=0;k<step && i<ops.length;k++,i++){ st.ops.push(ops[i]); drawOne(ops[i]); } if(i>=ops.length) clearInterval(t); },25);
+  }catch(e){ console.warn(e); $('loading').textContent='Couldn\'t find this alpona'; }
+}
+$('viewSolo').addEventListener('click',()=>{ exitView(); enterSolo(); });
+$('viewFriends').addEventListener('click',()=>{ exitView(); resetLocal(); $('app').classList.remove('solo'); $('app').classList.add('hidden'); $('lobby').classList.remove('hidden'); showForm(true); });
+const viewId=(new URLSearchParams(location.search).get('a')||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+if(viewId) openView(viewId);
 
 window.addEventListener('beforeunload',()=>{ try{ ch&&ch.untrack(); }catch(e){} });
 })();
